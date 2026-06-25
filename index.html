@@ -1,0 +1,279 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><link rel="icon" href="data:,">
+<title>DPM — Six Org-Structure Concepts</title>
+<style>
+:root{
+  --ink:#1f2430; --muted:#5b6472; --line:#e3e7ee; --bg:#f5f7fb; --card:#ffffff;
+  --yellow:#ffd23f; --accent:#1d4ed8; --slate:#5b7fa6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 24px 80px}
+header.masthead{border-radius:18px;padding:30px 34px;color:#fff;
+  background:linear-gradient(135deg,#1f2937 0%,#2b3a52 55%,#3c5a78 100%);
+  box-shadow:0 12px 36px rgba(31,41,55,.22)}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;opacity:.85}
+h1{margin:.25em 0 .15em;font-size:30px;letter-spacing:-.01em}
+.tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+  padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;margin-top:6px}
+.spine{margin-top:14px;font-size:16px;max-width:80ch;opacity:.95}
+.best{margin-top:10px;font-size:14px;opacity:.85}
+.best b{color:var(--yellow)}
+nav.crumbs{font-size:13px;margin-bottom:14px}
+nav.crumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+nav.crumbs a:hover{text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:22px 24px;margin-top:22px;box-shadow:0 2px 10px rgba(20,30,50,.04)}
+.card h2{margin:.1em 0 .1em;font-size:21px;display:flex;align-items:center;gap:10px}
+.card h2 .horizon{font-size:12px;font-weight:700;color:#fff;background:var(--slate);
+  padding:3px 10px;border-radius:999px;letter-spacing:.04em}
+.card .sub{color:var(--muted);font-size:14px;margin:0 0 8px}
+.chart-scroll{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fbfcfe;padding:14px}
+.mermaid{font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0 4px;font-size:12.5px;color:var(--muted)}
+.legend .swatch{display:inline-flex;align-items:center;gap:7px}
+.legend .box{width:16px;height:14px;border-radius:4px;border:1px solid #b0bec5;display:inline-block}
+.legend .box.ceo{background:#1f2937;border-color:#111827}
+.legend .box.pres{background:#c8801e;border-color:#8a5310}
+.legend .box.chief{background:#ffd23f;border-color:#caa200}
+.legend .box.exec{background:#ffe48a;border-color:#caa200}
+.legend .box.dept{background:#eceff1;border-color:#b0bec5}
+.legend .box.bu{background:#5b7fa6;border-color:#3c5a78}
+.legend .box.new{background:#fff;border:1.5px dashed #1d4ed8}
+.notes{margin-top:6px}
+.notes h3{font-size:15px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:7px 0}
+.assump{margin-top:20px;font-size:13px;color:var(--muted);background:#eef2fb;
+  border:1px solid #d8e1f5;border-left:4px solid var(--accent);border-radius:10px;padding:12px 16px}
+.pager{display:flex;justify-content:space-between;margin-top:30px;gap:12px;flex-wrap:wrap}
+.pager a{flex:1;min-width:200px;text-decoration:none;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:12px;padding:12px 16px;transition:.15s}
+.pager a:hover{border-color:var(--accent);box-shadow:0 4px 14px rgba(29,78,216,.10)}
+.pager .dir{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.pager .ttl{font-weight:700}
+.pager a.next{text-align:right}
+footer{margin-top:40px;color:var(--muted);font-size:12.5px;text-align:center}
+
+.lead{font-size:16px;color:var(--muted);max-width:82ch;margin:14px 0 0}
+.setlabel{margin:34px 0 4px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:880px){.grid{grid-template-columns:1fr}}
+.ccard{display:block;text-decoration:none;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:16px;padding:18px 20px;transition:.16s;position:relative;overflow:hidden}
+.ccard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--slate)}
+.ccard.setA:before{background:#caa200}
+.ccard.setB:before{background:#1d4ed8}
+.ccard:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(20,30,50,.10);border-color:#cdd6e6}
+.ccard .code{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+.ccard .cname{font-size:20px;font-weight:800;margin:2px 0 4px}
+.ccard .ctag{font-size:12.5px;font-weight:700;color:#3c5a78;margin-bottom:8px}
+.ccard .cspine{font-size:13.5px;color:var(--muted)}
+table.cmp{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+table.cmp th{background:#eef2fb;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#46506a}
+table.cmp td b{color:var(--ink)}
+</style></head><body><div class="wrap">
+<header class="masthead">
+  <div class="eyebrow">DPM · Dealer-Direct IoT Manufacturer · Organizational Design</div>
+  <h1>Six paths from ~$200M to $1B</h1>
+  <div class="spine">Two ways to read the same problem. <b>Set A</b> varies the <em>degree of change</em> —
+   conservative to bold. <b>Set B</b> varies <em>what you optimize for</em> — margin, growth, or accountability.
+   Every concept keeps Rick as CEO, preserves both EVP roles, gives all 29 departments a chief, and shows an
+   interim (Years&nbsp;0&ndash;2) and a long-term ($1B) chart.</div>
+</header>
+
+<div class="setlabel">Set A — Degree of change</div>
+<div class="grid"><a class="ccard setA" href="a1-steady-hand.html"><div class="code">A1</div><div class="cname">Steady Hand</div><div class="ctag">Degree of change · Conservative</div><div class="cspine">Evolve what exists. Fewest new boxes — re-home every orphan under a current leader, slot the three unassigned VPs, and untangle the Corporate-Strategy grab-bag.</div></a>
+<a class="ccard setA" href="a2-build-the-bench.html"><div class="code">A2</div><div class="cname">Build the Bench</div><div class="ctag">Degree of change · Moderate</div><div class="cspine">Insert a President &amp; COO and stand up a real functional C-suite (CHRO, CIO, CRO). Promote VPs into broader scopes. A genuine layer, not a rebuild.</div></a>
+<a class="ccard setA" href="a3-scale-up-rebuild.html"><div class="code">A3</div><div class="cname">Scale-Up Rebuild</div><div class="ctag">Degree of change · Bold</div><div class="cspine">Build <em>out</em>. A President &amp; COO over the broadest specialized C-suite — separate CTO and CPO, separate CRO, CMO and Chief Customer Officer, plus CHRO, CIO and General Counsel.</div></a></div>
+
+<div class="setlabel">Set B — Optimized for</div>
+<div class="grid"><a class="ccard setB" href="b1-margin-machine.html"><div class="code">B1</div><div class="cname">Margin Machine</div><div class="ctag">Optimized for · Efficiency &amp; margin</div><div class="cspine">Consolidate <em>in</em>. The fewest possible chiefs — one COO owns Operations, Supply Chain, IT and Support; back-office is shared; the CEO has a tight span.</div></a>
+<a class="ccard setB" href="b2-growth-rocket.html"><div class="code">B2</div><div class="cname">Growth Rocket</div><div class="ctag">Optimized for · Top-line speed</div><div class="cspine">Put the dealer-direct engine at the center. A dominant Chief Revenue Officer owns the entire go-to-market — sales, marketing, events, international, industry relations and dealer enablement.</div></a>
+<a class="ccard setB" href="b3-accountable-lines.html"><div class="code">B3</div><div class="cname">Accountable Lines</div><div class="ctag">Optimized for · Ownership &amp; P&amp;L clarity</div><div class="cspine">Organize around the products. Each genuinely distinct line — Video, Security, Aviation, Core IoT — becomes a business unit with a GM who owns a P&amp;L, over shared Operations, Channel, Finance and corporate functions.</div></a></div>
+
+<div class="card">
+  <h2>At a glance</h2>
+  <table class="cmp">
+    <tr><th>Concept</th><th>Spine</th><th>CEO direct reports (long-term)</th><th>Best when</th></tr>
+    <tr><td><b>A1 Steady Hand</b></td><td>Evolve; fewest new boxes</td><td>Lean (6)</td><td>Lowest political risk</td></tr>
+    <tr><td><b>A2 Build the Bench</b></td><td>President + functional chiefs</td><td>Medium (6)</td><td>Pragmatic middle</td></tr>
+    <tr><td><b>A3 Scale-Up Rebuild</b></td><td>Build out — specialist C-suite</td><td>Broad (6)</td><td>Committed to full $1B build</td></tr>
+    <tr><td><b>B1 Margin Machine</b></td><td>Consolidate in — fewest chiefs</td><td>Very lean (3)</td><td>Protecting margin at scale</td></tr>
+    <tr><td><b>B2 Growth Rocket</b></td><td>Channel/Revenue dominant</td><td>Medium (6)</td><td>Top-line speed is the goal</td></tr>
+    <tr><td><b>B3 Accountable Lines</b></td><td>Divisional BU P&amp;L owners</td><td>Medium (6)</td><td>Product lines deserve owners</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Where we're starting from <span class="horizon" style="background:#b0392f">CURRENT</span></h2>
+  <p class="sub">Reconstructed from slide 1. Note the flat executive layer, the departments reporting straight to Rick,
+   the three departments with no executive at all, and three unassigned VPs floating with no reports and no boss.</p>
+  
+<div class="legend">
+  <span class="swatch"><span class="box ceo"></span> CEO (fixed — Rick)</span>
+  <span class="swatch"><span class="box pres"></span> President</span>
+  <span class="swatch"><span class="box chief"></span> Chief (C-suite)</span>
+  <span class="swatch"><span class="box exec"></span> EVP / VP</span>
+  <span class="swatch"><span class="box bu"></span> Business unit</span>
+  <span class="swatch"><span class="box dept"></span> Department</span>
+  <span class="swatch"><span class="box new"></span> &#10022; net-new role/function</span>
+</div>
+
+  <div class="chart-scroll"><pre class="mermaid">flowchart LR
+    Chief_Executive_Officer_Rick["Chief Executive Officer (Rick)"]
+    EVP_Corporate_Strategy["EVP, Corporate Strategy"]
+    Human_Resources["Human Resources"]
+    Org_Dev["Org Dev"]
+    Infrastructure["Infrastructure"]
+    Information_Technology["Information Technology"]
+    Customer_Service["Customer Service"]
+    VP_Sales["VP, Sales"]
+    Sales["Sales"]
+    EVP_Video_Solutions["EVP, Video Solutions"]
+    Video_Engineering["Video Engineering"]
+    Video_Product_Management["Video Product Management"]
+    Marketing["Marketing"]
+    VP_Product_Management_Support["VP, Product Management/Support"]
+    Product_Management["Product Management"]
+    Software_Quality_Assurance["Software Quality Assurance"]
+    Compliance["Compliance"]
+    Technical_Support["Technical Support"]
+    Facilities["Facilities"]
+    Chief_Operating_Officer["Chief Operating Officer"]
+    Purchasing["Purchasing"]
+    Data["Data"]
+    Chief_Financial_Officer["Chief Financial Officer"]
+    Accounting["Accounting"]
+    Acquisitions["Acquisitions"]
+    VP_Production["VP, Production"]
+    Production["Production"]
+    Inventory["Inventory"]
+    Distribution["Distribution"]
+    Reporting_directly_to_CEO_no_exec(["Reporting directly to CEO (no exec)"])
+    Events["Events"]
+    Aviation["Aviation"]
+    Engineering["Engineering"]
+    SecureCom["SecureCom"]
+    Software["Software"]
+    No_executive_owner(["No executive owner"])
+    Tech_Writing["Tech Writing"]
+    Field_Training["Field Training"]
+    Corporate_Quality["Corporate Quality"]
+    VP_Cybersecurity_unassigned["VP, Cybersecurity (unassigned)"]
+    VP_Industry_Relations_unassigned["VP, Industry Relations (unassigned)"]
+    VP_International_Sales_unassigned["VP, International Sales (unassigned)"]
+
+    Chief_Executive_Officer_Rick --> EVP_Corporate_Strategy
+    EVP_Corporate_Strategy --> Human_Resources
+    EVP_Corporate_Strategy --> Org_Dev
+    EVP_Corporate_Strategy --> Infrastructure
+    EVP_Corporate_Strategy --> Information_Technology
+    EVP_Corporate_Strategy --> Customer_Service
+    Chief_Executive_Officer_Rick --> VP_Sales
+    VP_Sales --> Sales
+    Chief_Executive_Officer_Rick --> EVP_Video_Solutions
+    EVP_Video_Solutions --> Video_Engineering
+    EVP_Video_Solutions --> Video_Product_Management
+    EVP_Video_Solutions --> Marketing
+    Chief_Executive_Officer_Rick --> VP_Product_Management_Support
+    VP_Product_Management_Support --> Product_Management
+    VP_Product_Management_Support --> Software_Quality_Assurance
+    VP_Product_Management_Support --> Compliance
+    VP_Product_Management_Support --> Technical_Support
+    VP_Product_Management_Support --> Facilities
+    Chief_Executive_Officer_Rick --> Chief_Operating_Officer
+    Chief_Operating_Officer --> Purchasing
+    Chief_Operating_Officer --> Data
+    Chief_Executive_Officer_Rick --> Chief_Financial_Officer
+    Chief_Financial_Officer --> Accounting
+    Chief_Financial_Officer --> Acquisitions
+    Chief_Executive_Officer_Rick --> VP_Production
+    VP_Production --> Production
+    VP_Production --> Inventory
+    VP_Production --> Distribution
+    Chief_Executive_Officer_Rick --> Reporting_directly_to_CEO_no_exec
+    Reporting_directly_to_CEO_no_exec --> Events
+    Reporting_directly_to_CEO_no_exec --> Aviation
+    Reporting_directly_to_CEO_no_exec --> Engineering
+    Reporting_directly_to_CEO_no_exec --> SecureCom
+    Reporting_directly_to_CEO_no_exec --> Software
+    Chief_Executive_Officer_Rick --> No_executive_owner
+    No_executive_owner --> Tech_Writing
+    No_executive_owner --> Field_Training
+    No_executive_owner --> Corporate_Quality
+    Chief_Executive_Officer_Rick --> VP_Cybersecurity_unassigned
+    Chief_Executive_Officer_Rick --> VP_Industry_Relations_unassigned
+    Chief_Executive_Officer_Rick --> VP_International_Sales_unassigned
+
+    class Chief_Executive_Officer_Rick ceo;
+    class EVP_Corporate_Strategy evp;
+    class Human_Resources dept;
+    class Org_Dev dept;
+    class Infrastructure dept;
+    class Information_Technology dept;
+    class Customer_Service dept;
+    class VP_Sales vp;
+    class Sales dept;
+    class EVP_Video_Solutions evp;
+    class Video_Engineering dept;
+    class Video_Product_Management dept;
+    class Marketing dept;
+    class VP_Product_Management_Support vp;
+    class Product_Management dept;
+    class Software_Quality_Assurance dept;
+    class Compliance dept;
+    class Technical_Support dept;
+    class Facilities dept;
+    class Chief_Operating_Officer chief;
+    class Purchasing dept;
+    class Data dept;
+    class Chief_Financial_Officer chief;
+    class Accounting dept;
+    class Acquisitions dept;
+    class VP_Production vp;
+    class Production dept;
+    class Inventory dept;
+    class Distribution dept;
+    class Reporting_directly_to_CEO_no_exec bu;
+    class Events dept;
+    class Aviation dept;
+    class Engineering dept;
+    class SecureCom dept;
+    class Software dept;
+    class No_executive_owner bu;
+    class Tech_Writing dept;
+    class Field_Training dept;
+    class Corporate_Quality dept;
+    class VP_Cybersecurity_unassigned vp;
+    class VP_Industry_Relations_unassigned vp;
+    class VP_International_Sales_unassigned vp;
+
+    classDef ceo fill:#1f2937,stroke:#111827,stroke-width:2px,color:#ffffff,font-weight:700;
+    classDef pres fill:#c8801e,stroke:#8a5310,stroke-width:2px,color:#ffffff,font-weight:700;
+    classDef pres_new fill:#c8801e,stroke:#1d4ed8,stroke-width:2.5px,stroke-dasharray:5 3,color:#ffffff,font-weight:700;
+    classDef chief fill:#ffd23f,stroke:#caa200,stroke-width:1.5px,color:#3a2f00,font-weight:600;
+    classDef chief_new fill:#ffd23f,stroke:#1d4ed8,stroke-width:2px,stroke-dasharray:5 3,color:#3a2f00,font-weight:600;
+    classDef evp fill:#ffe48a,stroke:#caa200,stroke-width:1.5px,color:#3a2f00,font-weight:600;
+    classDef evp_new fill:#ffe48a,stroke:#1d4ed8,stroke-width:2px,stroke-dasharray:5 3,color:#3a2f00;
+    classDef vp fill:#fff2c2,stroke:#d6b94f,stroke-width:1px,color:#4a3d00;
+    classDef vp_new fill:#fff2c2,stroke:#1d4ed8,stroke-width:1.5px,stroke-dasharray:5 3,color:#4a3d00;
+    classDef dept fill:#eceff1,stroke:#b0bec5,stroke-width:1px,color:#37474f;
+    classDef dept_new fill:#eceff1,stroke:#1d4ed8,stroke-width:1.5px,stroke-dasharray:5 3,color:#37474f;
+    classDef bu fill:#5b7fa6,stroke:#3c5a78,stroke-width:2px,color:#ffffff,font-weight:700;
+    classDef bu_new fill:#5b7fa6,stroke:#1d4ed8,stroke-width:2.5px,stroke-dasharray:5 3,color:#ffffff,font-weight:700;</pre></div>
+</div>
+
+<footer>Six concepts &middot; built for exploration &middot; charts render offline via vendored mermaid.js</footer>
+</div>
+
+<script src="assets/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({startOnLoad:true, securityLevel:'loose', flowchart:{useMaxWidth:true, htmlLabels:true, nodeSpacing:14, rankSpacing:58, padding:8}});
+</script>
+
+</body></html>

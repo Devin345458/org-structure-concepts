@@ -1,0 +1,392 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><link rel="icon" href="data:,">
+<title>B1 · Margin Machine — DPM Org Concepts</title>
+<style>
+:root{
+  --ink:#1f2430; --muted:#5b6472; --line:#e3e7ee; --bg:#f5f7fb; --card:#ffffff;
+  --yellow:#ffd23f; --accent:#1d4ed8; --slate:#5b7fa6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 24px 80px}
+header.masthead{border-radius:18px;padding:30px 34px;color:#fff;
+  background:linear-gradient(135deg,#1f2937 0%,#2b3a52 55%,#3c5a78 100%);
+  box-shadow:0 12px 36px rgba(31,41,55,.22)}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;opacity:.85}
+h1{margin:.25em 0 .15em;font-size:30px;letter-spacing:-.01em}
+.tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+  padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;margin-top:6px}
+.spine{margin-top:14px;font-size:16px;max-width:80ch;opacity:.95}
+.best{margin-top:10px;font-size:14px;opacity:.85}
+.best b{color:var(--yellow)}
+nav.crumbs{font-size:13px;margin-bottom:14px}
+nav.crumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+nav.crumbs a:hover{text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:22px 24px;margin-top:22px;box-shadow:0 2px 10px rgba(20,30,50,.04)}
+.card h2{margin:.1em 0 .1em;font-size:21px;display:flex;align-items:center;gap:10px}
+.card h2 .horizon{font-size:12px;font-weight:700;color:#fff;background:var(--slate);
+  padding:3px 10px;border-radius:999px;letter-spacing:.04em}
+.card .sub{color:var(--muted);font-size:14px;margin:0 0 8px}
+.chart-scroll{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fbfcfe;padding:14px}
+.mermaid{font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0 4px;font-size:12.5px;color:var(--muted)}
+.legend .swatch{display:inline-flex;align-items:center;gap:7px}
+.legend .box{width:16px;height:14px;border-radius:4px;border:1px solid #b0bec5;display:inline-block}
+.legend .box.ceo{background:#1f2937;border-color:#111827}
+.legend .box.pres{background:#c8801e;border-color:#8a5310}
+.legend .box.chief{background:#ffd23f;border-color:#caa200}
+.legend .box.exec{background:#ffe48a;border-color:#caa200}
+.legend .box.dept{background:#eceff1;border-color:#b0bec5}
+.legend .box.bu{background:#5b7fa6;border-color:#3c5a78}
+.legend .box.new{background:#fff;border:1.5px dashed #1d4ed8}
+.notes{margin-top:6px}
+.notes h3{font-size:15px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:7px 0}
+.assump{margin-top:20px;font-size:13px;color:var(--muted);background:#eef2fb;
+  border:1px solid #d8e1f5;border-left:4px solid var(--accent);border-radius:10px;padding:12px 16px}
+.pager{display:flex;justify-content:space-between;margin-top:30px;gap:12px;flex-wrap:wrap}
+.pager a{flex:1;min-width:200px;text-decoration:none;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:12px;padding:12px 16px;transition:.15s}
+.pager a:hover{border-color:var(--accent);box-shadow:0 4px 14px rgba(29,78,216,.10)}
+.pager .dir{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.pager .ttl{font-weight:700}
+.pager a.next{text-align:right}
+footer{margin-top:40px;color:var(--muted);font-size:12.5px;text-align:center}
+</style></head><body><div class="wrap">
+<nav class="crumbs"><a href="index.html">&larr; All six concepts</a> &nbsp;/&nbsp; Set B &nbsp;/&nbsp; B1</nav>
+<header class="masthead">
+  <div class="eyebrow">DPM · Organizational Design · ~$200M &rarr; $1B in 5 years</div>
+  <h1>B1 &nbsp;&mdash;&nbsp; Margin Machine</h1>
+  <div class="tag">Optimized for · Efficiency &amp; margin</div>
+  <div class="spine">Consolidate <em>in</em>. The fewest possible chiefs — one COO owns Operations, Supply Chain, IT and Support; back-office is shared; the CEO has a tight span.</div>
+  <div class="best"><b>Best when:</b> Protecting EBITDA as headcount climbs. Every box must earn its overhead.</div>
+</header>
+
+
+<div class="legend">
+  <span class="swatch"><span class="box ceo"></span> CEO (fixed — Rick)</span>
+  <span class="swatch"><span class="box pres"></span> President</span>
+  <span class="swatch"><span class="box chief"></span> Chief (C-suite)</span>
+  <span class="swatch"><span class="box exec"></span> EVP / VP</span>
+  <span class="swatch"><span class="box bu"></span> Business unit</span>
+  <span class="swatch"><span class="box dept"></span> Department</span>
+  <span class="swatch"><span class="box new"></span> &#10022; net-new role/function</span>
+</div>
+
+
+<div class="card">
+  <h2><span class="horizon">INTERIM</span> Years 0&ndash;2 &middot; stabilize &amp; stand up the layer</h2>
+  <p class="sub">Fix the orphans and establish the structure without waiting for full $1B headcount.</p>
+  <div class="chart-scroll"><pre class="mermaid">flowchart LR
+    Chief_Executive_Officer_Rick["Chief Executive Officer (Rick)"]
+    Chief_Operating_Officer["Chief Operating Officer"]
+    VP_Production["VP, Production"]
+    Production["Production"]
+    Inventory["Inventory"]
+    Distribution["Distribution"]
+    Purchasing["Purchasing"]
+    Facilities["Facilities"]
+    Information_Technology["Information Technology"]
+    Infrastructure["Infrastructure"]
+    Data["Data"]
+    Customer_Service["Customer Service"]
+    Technical_Support["Technical Support"]
+    Field_Training["Field Training"]
+    VP_Product_Management_Support["VP, Product Management/Support"]
+    Product_Management["Product Management"]
+    Engineering["Engineering"]
+    Software["Software"]
+    Software_Quality_Assurance["Software Quality Assurance"]
+    Tech_Writing["Tech Writing"]
+    SecureCom["SecureCom"]
+    Aviation["Aviation"]
+    VP_Cybersecurity["VP, Cybersecurity"]
+    EVP_Video_Solutions["EVP, Video Solutions"]
+    Video_Engineering["Video Engineering"]
+    Video_Product_Management["Video Product Management"]
+    VP_Sales["VP, Sales"]
+    Sales["Sales"]
+    Marketing["Marketing"]
+    Events["Events"]
+    VP_International_Sales["VP, International Sales"]
+    VP_Industry_Relations["VP, Industry Relations"]
+    Chief_Financial_Officer["Chief Financial Officer"]
+    Accounting["Accounting"]
+    FP_A["&#10022; FP&amp;A"]
+    EVP_Corporate_Strategy["EVP, Corporate Strategy"]
+    Human_Resources["Human Resources"]
+    Org_Dev["Org Dev"]
+    Acquisitions["Acquisitions"]
+    Compliance["Compliance"]
+    Corporate_Quality["Corporate Quality"]
+
+    Chief_Executive_Officer_Rick --> Chief_Operating_Officer
+    Chief_Operating_Officer --> VP_Production
+    VP_Production --> Production
+    VP_Production --> Inventory
+    VP_Production --> Distribution
+    Chief_Operating_Officer --> Purchasing
+    Chief_Operating_Officer --> Facilities
+    Chief_Operating_Officer --> Information_Technology
+    Chief_Operating_Officer --> Infrastructure
+    Chief_Operating_Officer --> Data
+    Chief_Operating_Officer --> Customer_Service
+    Chief_Operating_Officer --> Technical_Support
+    Chief_Operating_Officer --> Field_Training
+    Chief_Executive_Officer_Rick --> VP_Product_Management_Support
+    VP_Product_Management_Support --> Product_Management
+    VP_Product_Management_Support --> Engineering
+    VP_Product_Management_Support --> Software
+    VP_Product_Management_Support --> Software_Quality_Assurance
+    VP_Product_Management_Support --> Tech_Writing
+    VP_Product_Management_Support --> SecureCom
+    VP_Product_Management_Support --> Aviation
+    VP_Product_Management_Support --> VP_Cybersecurity
+    VP_Product_Management_Support --> EVP_Video_Solutions
+    EVP_Video_Solutions --> Video_Engineering
+    EVP_Video_Solutions --> Video_Product_Management
+    Chief_Executive_Officer_Rick --> VP_Sales
+    VP_Sales --> Sales
+    VP_Sales --> Marketing
+    VP_Sales --> Events
+    VP_Sales --> VP_International_Sales
+    VP_Sales --> VP_Industry_Relations
+    Chief_Executive_Officer_Rick --> Chief_Financial_Officer
+    Chief_Financial_Officer --> Accounting
+    Chief_Financial_Officer --> FP_A
+    Chief_Executive_Officer_Rick --> EVP_Corporate_Strategy
+    EVP_Corporate_Strategy --> Human_Resources
+    EVP_Corporate_Strategy --> Org_Dev
+    EVP_Corporate_Strategy --> Acquisitions
+    EVP_Corporate_Strategy --> Compliance
+    EVP_Corporate_Strategy --> Corporate_Quality
+
+    class Chief_Executive_Officer_Rick ceo;
+    class Chief_Operating_Officer chief;
+    class VP_Production vp;
+    class Production dept;
+    class Inventory dept;
+    class Distribution dept;
+    class Purchasing dept;
+    class Facilities dept;
+    class Information_Technology dept;
+    class Infrastructure dept;
+    class Data dept;
+    class Customer_Service dept;
+    class Technical_Support dept;
+    class Field_Training dept;
+    class VP_Product_Management_Support vp;
+    class Product_Management dept;
+    class Engineering dept;
+    class Software dept;
+    class Software_Quality_Assurance dept;
+    class Tech_Writing dept;
+    class SecureCom dept;
+    class Aviation dept;
+    class VP_Cybersecurity vp;
+    class EVP_Video_Solutions evp;
+    class Video_Engineering dept;
+    class Video_Product_Management dept;
+    class VP_Sales vp;
+    class Sales dept;
+    class Marketing dept;
+    class Events dept;
+    class VP_International_Sales vp;
+    class VP_Industry_Relations vp;
+    class Chief_Financial_Officer chief;
+    class Accounting dept;
+    class FP_A dept_new;
+    class EVP_Corporate_Strategy evp;
+    class Human_Resources dept;
+    class Org_Dev dept;
+    class Acquisitions dept;
+    class Compliance dept;
+    class Corporate_Quality dept;
+
+    classDef ceo fill:#1f2937,stroke:#111827,stroke-width:2px,color:#ffffff,font-weight:700;
+    classDef pres fill:#c8801e,stroke:#8a5310,stroke-width:2px,color:#ffffff,font-weight:700;
+    classDef pres_new fill:#c8801e,stroke:#1d4ed8,stroke-width:2.5px,stroke-dasharray:5 3,color:#ffffff,font-weight:700;
+    classDef chief fill:#ffd23f,stroke:#caa200,stroke-width:1.5px,color:#3a2f00,font-weight:600;
+    classDef chief_new fill:#ffd23f,stroke:#1d4ed8,stroke-width:2px,stroke-dasharray:5 3,color:#3a2f00,font-weight:600;
+    classDef evp fill:#ffe48a,stroke:#caa200,stroke-width:1.5px,color:#3a2f00,font-weight:600;
+    classDef evp_new fill:#ffe48a,stroke:#1d4ed8,stroke-width:2px,stroke-dasharray:5 3,color:#3a2f00;
+    classDef vp fill:#fff2c2,stroke:#d6b94f,stroke-width:1px,color:#4a3d00;
+    classDef vp_new fill:#fff2c2,stroke:#1d4ed8,stroke-width:1.5px,stroke-dasharray:5 3,color:#4a3d00;
+    classDef dept fill:#eceff1,stroke:#b0bec5,stroke-width:1px,color:#37474f;
+    classDef dept_new fill:#eceff1,stroke:#1d4ed8,stroke-width:1.5px,stroke-dasharray:5 3,color:#37474f;
+    classDef bu fill:#5b7fa6,stroke:#3c5a78,stroke-width:2px,color:#ffffff,font-weight:700;
+    classDef bu_new fill:#5b7fa6,stroke:#1d4ed8,stroke-width:2.5px,stroke-dasharray:5 3,color:#ffffff,font-weight:700;</pre></div>
+</div>
+
+<div class="card">
+  <h2><span class="horizon">LONG-TERM</span> Years 3&ndash;5 &middot; the $1B operating model</h2>
+  <p class="sub">The end-state this concept is building toward as headcount scales.</p>
+  <div class="chart-scroll"><pre class="mermaid">flowchart LR
+    Chief_Executive_Officer_Rick["Chief Executive Officer (Rick)"]
+    President_COO["&#10022; President &amp; COO"]
+    Chief_Operating_Officer["Chief Operating Officer"]
+    VP_Production["VP, Production"]
+    Production["Production"]
+    Inventory["Inventory"]
+    Distribution["Distribution"]
+    Purchasing["Purchasing"]
+    Facilities["Facilities"]
+    VP_Product_Engineering["&#10022; VP, Product &amp; Engineering"]
+    Product_Management["Product Management"]
+    Engineering["Engineering"]
+    Software["Software"]
+    Software_Quality_Assurance["Software Quality Assurance"]
+    Tech_Writing["Tech Writing"]
+    SecureCom["SecureCom"]
+    Aviation["Aviation"]
+    VP_Cybersecurity["VP, Cybersecurity"]
+    EVP_Video_Solutions["EVP, Video Solutions"]
+    Video_Engineering["Video Engineering"]
+    Video_Product_Management["Video Product Management"]
+    VP_Commercial["&#10022; VP, Commercial"]
+    Sales["Sales"]
+    Marketing["Marketing"]
+    Events["Events"]
+    VP_International_Sales["VP, International Sales"]
+    VP_Industry_Relations["VP, Industry Relations"]
+    VP_Shared_Services["&#10022; VP, Shared Services"]
+    Information_Technology["Information Technology"]
+    Infrastructure["Infrastructure"]
+    Data["Data"]
+    Customer_Service["Customer Service"]
+    Technical_Support["Technical Support"]
+    Field_Training["Field Training"]
+    Chief_Financial_Officer["Chief Financial Officer"]
+    Accounting["Accounting"]
+    FP_A["&#10022; FP&amp;A"]
+    Acquisitions["Acquisitions"]
+    EVP_Corporate_Strategy["EVP, Corporate Strategy"]
+    Human_Resources["Human Resources"]
+    Org_Dev["Org Dev"]
+    Compliance["Compliance"]
+    Corporate_Quality["Corporate Quality"]
+
+    Chief_Executive_Officer_Rick --> President_COO
+    President_COO --> Chief_Operating_Officer
+    Chief_Operating_Officer --> VP_Production
+    VP_Production --> Production
+    VP_Production --> Inventory
+    VP_Production --> Distribution
+    Chief_Operating_Officer --> Purchasing
+    Chief_Operating_Officer --> Facilities
+    President_COO --> VP_Product_Engineering
+    VP_Product_Engineering --> Product_Management
+    VP_Product_Engineering --> Engineering
+    VP_Product_Engineering --> Software
+    VP_Product_Engineering --> Software_Quality_Assurance
+    VP_Product_Engineering --> Tech_Writing
+    VP_Product_Engineering --> SecureCom
+    VP_Product_Engineering --> Aviation
+    VP_Product_Engineering --> VP_Cybersecurity
+    VP_Product_Engineering --> EVP_Video_Solutions
+    EVP_Video_Solutions --> Video_Engineering
+    EVP_Video_Solutions --> Video_Product_Management
+    President_COO --> VP_Commercial
+    VP_Commercial --> Sales
+    VP_Commercial --> Marketing
+    VP_Commercial --> Events
+    VP_Commercial --> VP_International_Sales
+    VP_Commercial --> VP_Industry_Relations
+    President_COO --> VP_Shared_Services
+    VP_Shared_Services --> Information_Technology
+    VP_Shared_Services --> Infrastructure
+    VP_Shared_Services --> Data
+    VP_Shared_Services --> Customer_Service
+    VP_Shared_Services --> Technical_Support
+    VP_Shared_Services --> Field_Training
+    Chief_Executive_Officer_Rick --> Chief_Financial_Officer
+    Chief_Financial_Officer --> Accounting
+    Chief_Financial_Officer --> FP_A
+    Chief_Financial_Officer --> Acquisitions
+    Chief_Executive_Officer_Rick --> EVP_Corporate_Strategy
+    EVP_Corporate_Strategy --> Human_Resources
+    EVP_Corporate_Strategy --> Org_Dev
+    EVP_Corporate_Strategy --> Compliance
+    EVP_Corporate_Strategy --> Corporate_Quality
+
+    class Chief_Executive_Officer_Rick ceo;
+    class President_COO pres_new;
+    class Chief_Operating_Officer chief;
+    class VP_Production vp;
+    class Production dept;
+    class Inventory dept;
+    class Distribution dept;
+    class Purchasing dept;
+    class Facilities dept;
+    class VP_Product_Engineering vp_new;
+    class Product_Management dept;
+    class Engineering dept;
+    class Software dept;
+    class Software_Quality_Assurance dept;
+    class Tech_Writing dept;
+    class SecureCom dept;
+    class Aviation dept;
+    class VP_Cybersecurity vp;
+    class EVP_Video_Solutions evp;
+    class Video_Engineering dept;
+    class Video_Product_Management dept;
+    class VP_Commercial vp_new;
+    class Sales dept;
+    class Marketing dept;
+    class Events dept;
+    class VP_International_Sales vp;
+    class VP_Industry_Relations vp;
+    class VP_Shared_Services vp_new;
+    class Information_Technology dept;
+    class Infrastructure dept;
+    class Data dept;
+    class Customer_Service dept;
+    class Technical_Support dept;
+    class Field_Training dept;
+    class Chief_Financial_Officer chief;
+    class Accounting dept;
+    class FP_A dept_new;
+    class Acquisitions dept;
+    class EVP_Corporate_Strategy evp;
+    class Human_Resources dept;
+    class Org_Dev dept;
+    class Compliance dept;
+    class Corporate_Quality dept;
+
+    classDef ceo fill:#1f2937,stroke:#111827,stroke-width:2px,color:#ffffff,font-weight:700;
+    classDef pres fill:#c8801e,stroke:#8a5310,stroke-width:2px,color:#ffffff,font-weight:700;
+    classDef pres_new fill:#c8801e,stroke:#1d4ed8,stroke-width:2.5px,stroke-dasharray:5 3,color:#ffffff,font-weight:700;
+    classDef chief fill:#ffd23f,stroke:#caa200,stroke-width:1.5px,color:#3a2f00,font-weight:600;
+    classDef chief_new fill:#ffd23f,stroke:#1d4ed8,stroke-width:2px,stroke-dasharray:5 3,color:#3a2f00,font-weight:600;
+    classDef evp fill:#ffe48a,stroke:#caa200,stroke-width:1.5px,color:#3a2f00,font-weight:600;
+    classDef evp_new fill:#ffe48a,stroke:#1d4ed8,stroke-width:2px,stroke-dasharray:5 3,color:#3a2f00;
+    classDef vp fill:#fff2c2,stroke:#d6b94f,stroke-width:1px,color:#4a3d00;
+    classDef vp_new fill:#fff2c2,stroke:#1d4ed8,stroke-width:1.5px,stroke-dasharray:5 3,color:#4a3d00;
+    classDef dept fill:#eceff1,stroke:#b0bec5,stroke-width:1px,color:#37474f;
+    classDef dept_new fill:#eceff1,stroke:#1d4ed8,stroke-width:1.5px,stroke-dasharray:5 3,color:#37474f;
+    classDef bu fill:#5b7fa6,stroke:#3c5a78,stroke-width:2px,color:#ffffff,font-weight:700;
+    classDef bu_new fill:#5b7fa6,stroke:#1d4ed8,stroke-width:2.5px,stroke-dasharray:5 3,color:#ffffff,font-weight:700;</pre></div>
+</div>
+
+<div class="card notes">
+  <h3>What changed &amp; why</h3>
+  <ul><li>The deliberate opposite of A3: functions are merged, not specialized, to minimize executive overhead and hand-offs as the company scales toward $1B.</li><li>One broad COO spine owns the whole cost base — manufacturing, supply chain, facilities, IT and customer support — so shared services aren't duplicated across silos.</li><li>Long-term promotes a single President &amp; COO to run the lean operating company; the CEO keeps only three direct reports (President, CFO, EVP Corporate Strategy).</li></ul>
+</div>
+
+<div class="assump"><b>Ground rules honored in this concept:</b> The CEO seat (Rick) is fixed at the top. Both EVP roles are preserved — you noted &ldquo;his departments&rdquo; (singular), so to be safe neither EVP is eliminated in any concept; only the departments reporting <em>to</em> an EVP are re-homed, with justification. Every one of the 29 departments reports to a chief — there are no orphans. Roles marked &#10022; are net-new positions a ~$1B organization typically needs.</div>
+
+<div class="pager"><a class="prev" href="a3-scale-up-rebuild.html"><div class="dir">&larr; Previous</div><div class="ttl">A3 &middot; Scale-Up Rebuild</div></a><a class="next" href="b2-growth-rocket.html"><div class="dir">Next &rarr;</div><div class="ttl">B2 &middot; Growth Rocket</div></a></div>
+<footer>DPM organizational concepts &middot; one of six &middot; charts render offline via vendored mermaid.js</footer>
+</div>
+
+<script src="assets/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({startOnLoad:true, securityLevel:'loose', flowchart:{useMaxWidth:true, htmlLabels:true, nodeSpacing:14, rankSpacing:58, padding:8}});
+</script>
+
+</body></html>
